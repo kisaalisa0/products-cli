@@ -1,0 +1,23 @@
+# Виртуальное окружение
+.venv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Файлы PyCharm
+.idea/
+
+# Временные файлы
+*.tmp
+
+# Результаты обработки
+data/result.json
+data/discount.json
+data/filter.json
+
+# Служебные файлы установки Python-пакета
+*.egg-info/
+
+# Тестовый файл с некорректным JSON
+data/broken.json
