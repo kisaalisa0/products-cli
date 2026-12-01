@@ -9,18 +9,14 @@ from productscli.analyzers import (
     create_tax_calculator,
 )
 
-
 class TestShoppingCart(unittest.TestCase):
-
     def setUp(self):
         """Создаёт тестовую корзину."""
         self.products = [
             {"name": "Телефон", "price": 50000, "category": "Техника"},
             {"name": "Футболка", "price": 1000, "category": "Одежда"},
         ]
-
         self.cart = ShoppingCart(self.products)
-
     def test_cart_length(self):
         """Проверяет количество товаров в корзине."""
         self.assertEqual(len(self.cart), 2)

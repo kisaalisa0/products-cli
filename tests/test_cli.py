@@ -8,7 +8,6 @@ from pathlib import Path
 
 from main import load_data
 
-
 class TestLoadData(unittest.TestCase):
     """Проверяет загрузку товаров из JSON."""
 

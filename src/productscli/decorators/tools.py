@@ -4,7 +4,6 @@
 from functools import wraps
 from typing import Any, Callable
 
-
 def log_calls(func: Callable[..., Any]) -> Callable[..., Any]:
     """Выводит имя функции, её аргументы и результат вызова."""
 
