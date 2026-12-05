@@ -25,3 +25,8 @@ data/broken.json
 # Файлы покрытия тестами
 .coverage
 htmlcov/
+data/input.json
+data/app.log
+data/output.txt
+
+main.py.bak
