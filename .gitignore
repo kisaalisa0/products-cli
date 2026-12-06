@@ -30,3 +30,7 @@ data/app.log
 data/output.txt
 
 main.py.bak
+
+# Файлы профилирования
+*.prof
+profile.txt
