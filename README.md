@@ -144,3 +144,24 @@ products-cli/
 - `1` — ошибка чтения входного файла.
 - `2` — ошибка записи результата.
 - `3` — ошибка обработки JSON.
+
+
+python main.py -i data/discount.json -o data/output.txt --mode discount --verbose
+
+python main.py -i data/discount.json -o data/output.txt --mode discount
+
+Get-Content data/app.log -Encoding UTF8 | Select-Object -Last 20
+
+## Демонстрация логирования
+
+**Обычный запуск (в консоли отображаются INFO и выше):**
+python main.py -i data/discount.json -o data/output.txt --mode discount
+```
+
+**Подробный запуск с параметром `--verbose` (в консоли отображаются DEBUG и выше):**
+python main.py -i data/discount.json -o data/output.txt --mode discount --verbose
+```
+
+**Просмотр последних записей файла логирования:**
+Get-Content data/app.log -Encoding UTF8 | Select-Object -Last 20
+```
