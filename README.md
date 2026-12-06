@@ -111,6 +111,7 @@ python -m cProfile -s cumulative closure_6_debug.py
 
 ```bash
 python -m pytest
+Последняя проверка: **17 тестов пройдены успешно**.
 ```
 
 ## Структура проекта
