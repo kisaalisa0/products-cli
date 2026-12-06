@@ -2,6 +2,10 @@
 
 from typing import Callable
 
+import logging
+
+logger = logging.getLogger("productscli")
+
 
 ProductOperation = Callable[[list[dict]], list[dict]]
 
@@ -51,8 +55,8 @@ class CheckoutPipeline:
 
         for operation in self._operations:
             current = operation(current)
-            print("\nОперация:", operation.__name__)
-            print("Результат:", current)
+            logger.info("Операция: %s", operation.__name__)
+            logger.debug("Результат: %s", current)
 
         return current
 

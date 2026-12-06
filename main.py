@@ -7,6 +7,8 @@ import logging
 import sys
 from pathlib import Path
 
+from productscli.logger import setup_logging
+
 from productscli.pipeline import (
     CheckoutPipeline,
     create_discount_applier,
@@ -14,6 +16,7 @@ from productscli.pipeline import (
     create_tax_calculator,
 )
 
+logger = logging.getLogger("productscli")
 
 def parse_args() -> argparse.Namespace:
     """Разбирает аргументы командной строки."""
@@ -48,7 +51,7 @@ def load_data(input_path: Path) -> list[dict]:
     content = input_path.read_text(encoding="utf-8")
 
     if not content.strip():
-        logging.warning("Входной файл пуст.")
+        logger.warning("Входной файл пуст.")
         return []
 
     data = json.loads(content)
@@ -81,7 +84,7 @@ def process_data(
 
     pipeline = CheckoutPipeline(operations)
 
-    logging.info("Количество операций: %s", len(pipeline))
+    logger.info("Количество операций: %s", len(pipeline))
 
     return pipeline.process(items)
 
@@ -100,10 +103,8 @@ def main() -> int:
     """Запускает CLI-приложение."""
     args = parse_args()
 
-    logging.basicConfig(
-        level=logging.DEBUG if args.verbose else logging.INFO,
-        format="[%(levelname)s] %(message)s",
-    )
+    setup_logging(args.verbose)
+
 
     try:
         items = load_data(Path(args.input))
@@ -111,18 +112,18 @@ def main() -> int:
         save_data(Path(args.output), result)
 
     except (FileNotFoundError, IsADirectoryError, PermissionError) as error:
-        logging.error("Ошибка входного файла: %s", error)
+        logger.error("Ошибка входного файла: %s", error)
         return 1
 
     except (json.JSONDecodeError, ValueError, KeyError, TypeError) as error:
-        logging.error("Ошибка обработки: %s", error)
+        logger.error("Ошибка обработки: %s", error)
         return 3
 
     except OSError as error:
-        logging.error("Ошибка записи файла: %s", error)
+        logger.error("Ошибка записи файла: %s", error)
         return 2
 
-    logging.info("Обработка успешно завершена.")
+    logger.info("Обработка успешно завершена.")
     return 0
 
 

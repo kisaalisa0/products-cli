@@ -4,17 +4,21 @@
 from functools import wraps
 from typing import Any, Callable
 
+import logging
+
+logger = logging.getLogger("productscli")
+
 def log_calls(func: Callable[..., Any]) -> Callable[..., Any]:
     """Выводит имя функции, её аргументы и результат вызова."""
 
     @wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
-        print(f"Вызов функции: {func.__name__}")
-        print(f"Аргументы: args={args}, kwargs={kwargs}")
+        logger.debug("Вызов функции: %s", func.__name__)
+        logger.debug("Аргументы: args=%s, kwargs=%s", args, kwargs)
 
         result = func(*args, **kwargs)
 
-        print(f"Результат: {result}")
+        logger.debug("Результат: %s", result)
 
         return result
 
