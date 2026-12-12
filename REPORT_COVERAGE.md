@@ -1,9 +1,9 @@
-# Отчёт о покрытии тестами
+﻿# Отчёт о покрытии тестами
 
 ## Результаты тестирования
 
-- Всего тестов: 26
-- Успешно пройдено: 26
+- Всего тестов: 32
+- Успешно пройдено: 32
 - Покрытие кода: 89%
 - Минимальное требование: 70%
 - Инструменты: pytest, coverage
@@ -22,12 +22,14 @@
 .\.venv\Scripts\python.exe -m pytest tests/ -v
 
 
+
 Запуск отдельных наборов тестов
 .\.venv\Scripts\python.exe -m pytest tests/test_analyzers.py -v
 .\.venv\Scripts\python.exe -m pytest tests/test_decorators.py -v
 .\.venv\Scripts\python.exe -m pytest tests/test_factories.py -v
 .\.venv\Scripts\python.exe -m pytest tests/test_pipeline.py -v
 .\.venv\Scripts\python.exe -m pytest tests/test_cli.py -v
+.\.venv\Scripts\python.exe -m pytest tests/test_edge_cases.py -v
 
 
 Проверка покрытия
@@ -46,7 +48,8 @@
 
 
 Вывод
-Все 26 тестов успешно пройдены.
+Все 32 теста успешно пройдены.
 Покрытие кода составляет 89%, что превышает установленное
 минимальное требование в 70%.
-'@ | Set-Content -Encoding UTF8 REPORT_COVERAGE.md
+
+

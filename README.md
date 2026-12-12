@@ -1,4 +1,4 @@
-https://github.com/kisaalisa0/products-cli.git
+﻿https://github.com/kisaalisa0/products-cli.git
 
 # Products CLI
 
@@ -184,4 +184,6 @@ python -m coverage run --source=productscli -m pytest tests/
 python -m coverage report -m
 
 
-Текущее покрытие тестами: 89% (26 тестов).
+Текущее покрытие тестами: 89% (32 теста).
+
+
