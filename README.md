@@ -165,3 +165,23 @@ python main.py -i data/discount.json -o data/output.txt --mode discount --verbos
 **Просмотр последних записей файла логирования:**
 Get-Content data/app.log -Encoding UTF8 | Select-Object -Last 20
 ```
+
+## Установка и тестирование
+
+Установите зависимости:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -e .
+
+
+Запуск тестов:
+python -m pytest tests/ -v
+
+
+Проверка покрытия:
+python -m coverage run --source=productscli -m pytest tests/
+python -m coverage report -m
+
+
+Текущее покрытие тестами: 89% (26 тестов).
